@@ -46,6 +46,12 @@ const jsFiles = [
 ];
 
 // Include optional test suites if they exist
+if (fs.existsSync(path.join(ROOT_DIR, 'server.js'))) {
+  jsFiles.push('server.js');
+}
+if (fs.existsSync(path.join(ROOT_DIR, 'tests/audit_budget.js'))) {
+  jsFiles.push('tests/audit_budget.js');
+}
 if (fs.existsSync(path.join(ROOT_DIR, 'tests/benchmark.js'))) {
   jsFiles.push('tests/benchmark.js');
 }
